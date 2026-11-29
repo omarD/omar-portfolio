@@ -904,3 +904,31 @@ body { animation: pageIn 0.8s ease both; }
 .work-card__placeholder span {
   font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); opacity: 0.7;
 }
+
+/* ===== Presentation: curtain reveal on project images as they enter view ===== */
+.work-card__media, .shot { position: relative; overflow: hidden; }
+.work-card__media::after, .shot::before {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: #0a0a0a; transform-origin: 100% 50%;
+  transition: transform 1.2s var(--ease);
+}
+.work-card.is-visible .work-card__media::after,
+.shot.is-visible::before { transform: scaleX(0); }
+.work-card.is-visible .work-card__media::after { transition-delay: var(--d, 0s); }
+.work-card__media img { transform: scale(1.12); transition: transform 1.8s var(--ease); }
+.work-card.is-visible .work-card__media img { transform: scale(1); }
+.work-card:hover .work-card__media img { transform: scale(1.05); }
+.work-card__media img { will-change: transform; }
+
+/* Section headings draw a short accent line in */
+.section__head .eyebrow::after {
+  content: ''; display: inline-block; vertical-align: middle; width: 0; height: 1px;
+  background: var(--accent-text); margin-left: 14px; transition: width 1s var(--ease) 0.3s;
+}
+.section__head.is-visible .eyebrow::after, .reveal.is-visible .eyebrow::after { width: 56px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card__media::after, .shot::before { display: none; }
+  .work-card__media img { transform: none !important; }
+  .section__head .eyebrow::after { width: 56px; transition: none; }
+}
